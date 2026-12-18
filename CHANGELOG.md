@@ -18,6 +18,12 @@ Notable changes to BondFoundry. The format follows
 
 ### Changed
 
+- US corporate and municipal bonds now settle T+1, as they have since 28 May 2024
+  (SEC Rule 15c6-1 as amended; MSRB Rule G-15), instead of T+2 from the `USD-CORP`
+  and `USD-MUNI` sector overrides. This changes numbers: priced without an explicit
+  `settlement_date`, they settle one business day earlier and carry one day less of
+  accrued interest ([#122](https://github.com/esploro-group/bondfoundry/issues/122)).
+
 - The built-in engine, the REST pricing API and the desk tools now settle a bond on its
   currency's lag and holiday calendar from the conventions table the QuantLib backend uses,
   instead of two weekdays for every currency
